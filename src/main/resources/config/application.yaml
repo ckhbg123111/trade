@@ -1,0 +1,43 @@
+exchange:
+  name: BINANCE_FUTURES_USDT
+  apiKeyRef: env:BINANCE_API_KEY
+  secretRef: env:BINANCE_API_SECRET
+  recvWindowMs: 5000
+  baseUrl: https://fapi.binance.com
+  wsUrl: wss://fstream.binance.com
+
+symbols:
+  - BTCUSDT
+
+strategy:
+  trend:
+    emaFast: 21
+    emaSlow: 55
+    atrMultStop: 2.0
+    rrMin: 1.5
+
+risk:
+  maxRiskPerTradePct: 0.5
+  maxDailyLossPct: 2.0
+  maxPositionPct: 20
+  leverage: 3
+  maintenanceMarginBuffPct: 30
+  cooldownMin: 3
+  reduceOnlyDuringFundingWindow: true
+
+execution:
+  maxSlippagePct: 0.03
+  priceProtectionBps: 3
+  orderTtlSec: 10
+  workingType: MARK_PRICE
+  timeInForce: IOC
+  postOnly: false
+
+storage:
+  type: H2
+  url: jdbc:h2:file:./data/trade;MODE=MySQL
+
+app:
+  mode: paper
+
+
